@@ -117,10 +117,8 @@ English
 
 ## Privacy Policy
 
-**Privacy Policy URL** [RECOMMENDED / HOSTED]
-`https://github.com/[your-username]/real-twitter/blob/main/PRIVACY_POLICY.md` (or your hosted URL)
-
-*(See `PRIVACY_POLICY.md` in the project root for the complete copy-paste text).*
+**Privacy Policy URL** [REQUIRED / LIVE]
+https://github.com/dezakir/Real-Twitter/blob/main/PRIVACY_POLICY.md
 
 ---
 

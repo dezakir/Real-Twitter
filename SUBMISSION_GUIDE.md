@@ -95,8 +95,10 @@ Enter these plain-English justifications:
   - [x] *The developer has disclosed that your data is not being used or transferred for purposes that are unrelated to your item's core functionality.*
 
 #### 4. Privacy Policy URL
-Host `PRIVACY_POLICY.md` at a public URL (e.g. on GitHub Gist, GitHub Pages, or Notion) and paste the link here.
-*Example:* `https://raw.githubusercontent.com/[username]/real-twitter/main/PRIVACY_POLICY.md` or a public GitHub Gist link.
+Enter your official live public Privacy Policy URL:
+```text
+https://github.com/dezakir/Real-Twitter/blob/main/PRIVACY_POLICY.md
+```
 
 ---
 
