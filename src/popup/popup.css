@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Real Twitter - Settings Popup Stylesheet
+   Pixel-perfect implementation matching Figma Node 8:8
+   ========================================================================== */
+
+:root {
+  --primary-color: #1DA1F2;
+  --bg-page: #FFFFFF;
+  --bg-content: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --border-card: #EFF3F4;
+  --text-primary: #0F1419;
+  --text-secondary: #536471;
+  --text-section: #3C4043;
+  --toggle-inactive: #D0D5DD;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   Base Resets & Window Sizing
+   Exact 402px canvas width matching Figma Node 8:8
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 402px;
+  min-width: 402px;
+  max-width: 402px;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-content);
+  overflow-x: hidden;
+}
+
+body {
+  width: 402px;
+  min-width: 402px;
+  max-width: 402px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-content);
+  color: var(--text-primary);
+  user-select: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.popup-container {
+  width: 402px;
+  min-width: 402px;
+  max-width: 402px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-content);
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* ==========================================================================
+   1. Extension Header (72px height, 16px 20px padding)
+   ========================================================================== */
+
+.extension-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-card);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.logo-and-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-badge {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo-badge:hover {
+  transform: scale(1.05);
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.extension-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.54px;
+  line-height: normal;
+}
+
+.extension-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: normal;
+}
+
+.master-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.master-status-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: normal;
+  line-height: normal;
+  transition: color 0.2s ease;
+}
+
+.master-status-label.disabled {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   2. Main Content Area (padding: 20px 20px 12px 20px, gap: 22px)
+   ========================================================================== */
+
+.content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px 20px 12px 20px;
+  background-color: var(--bg-content);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Disabled state when master toggle is deactivated */
+.content-area.is-disabled .settings-section {
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+}
+
+.section-heading {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-section);
+  text-transform: uppercase;
+  letter-spacing: normal;
+  line-height: normal;
+  margin-bottom: 8px;
+}
+
+/* Cards (16px radius, #EFF3F4 border) */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Theme & Color Picker Row (56px height, padding: 14px 20px) */
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  min-height: 56px;
+  box-sizing: border-box;
+}
+
+.color-picker-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: normal;
+}
+
+.colors-list {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.color-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background-color: var(--chip-bg);
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  outline: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.color-chip:hover {
+  transform: scale(1.08);
+}
+
+.color-chip:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.color-chip:disabled:hover {
+  transform: none;
+}
+
+.color-chip.active {
+  border-color: #FFFFFF;
+  box-shadow: 0px 0px 2px var(--chip-bg);
+  filter: drop-shadow(0px 0px 2px var(--chip-bg));
+}
+
+.color-chip .check-icon {
+  display: none;
+  width: 10px;
+  height: 8px;
+  background-image: url('assets/check.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.color-chip.active .check-icon {
+  display: block;
+}
+
+/* Setting Rows (padding: 13px 20px, gap: 16px, 1px divider) */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border-card);
+  gap: 16px;
+  background-color: var(--bg-card);
+  transition: background-color 0.15s ease;
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.17px;
+  line-height: normal;
+}
+
+.setting-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Meta Info Row (Version & Bug report / Feedback) */
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: normal;
+}
+
+.meta-version {
+  color: var(--text-secondary);
+}
+
+.meta-feedback-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.meta-feedback-link:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. Custom Switch Component (46px x 26px, 22px knob)
+   ========================================================================== */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--toggle-inactive);
+  border-radius: 26px;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+input:checked + .slider {
+  background-color: var(--primary-color);
+}
+
+input:focus-visible + .slider {
+  box-shadow: 0 0 0 2px rgba(29, 161, 242, 0.4);
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+input:disabled + .slider {
+  cursor: not-allowed;
+}
+
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   4. Extension Footer (58px height, 16px 20px padding)
+   ========================================================================== */
+
+.extension-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-card);
+  min-height: 58px;
+  box-sizing: border-box;
+}
+
+.author-credits {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: normal;
+}
+
+.made-with-text {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: normal;
+}
+
+.heart-icon {
+  color: #E0245E;
+  font-size: 11px;
+}
+
+.author-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.42px;
+  line-height: normal;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.social-link:hover {
+  transform: scale(1.12);
+  opacity: 0.85;
+}
+
+.social-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.social-divider {
+  width: 1px;
+  height: 11px;
+  background-color: #CFD9DE;
+}
+
+

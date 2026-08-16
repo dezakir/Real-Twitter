@@ -1,0 +1,325 @@
+/**
+ * Real Twitter - Classic 2023 Twitter Revert
+ * Injected Stylesheet
+ */
+
+:root {
+  --real-twitter-blue: #1DA1F2;
+  --real-twitter-blue-hover: #1A91DA;
+  --real-twitter-blue-active: #0C85D0;
+  --real-twitter-blue-subtle: rgba(29, 161, 242, 0.1);
+  --real-twitter-blue-glow: rgba(29, 161, 242, 0.25);
+  --real-twitter-retweet-green: #00BA7C;
+  --real-twitter-like-pink: #F91880;
+  --real-twitter-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   Header & Sidebar Top Bird Logo
+   ========================================================================== */
+
+header[role="banner"] h1 a[href="/home"] svg,
+header[role="banner"] a[aria-label="Twitter"] svg,
+header[role="banner"] a[aria-label="X"] svg {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  aspect-ratio: 1 / 1 !important;
+  fill: var(--real-twitter-blue, #1DA1F2) !important;
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), fill 0.2s ease !important;
+}
+
+header[role="banner"] h1 a[href="/home"]:hover svg,
+header[role="banner"] a[aria-label="Twitter"]:hover svg,
+header[role="banner"] a[aria-label="X"]:hover svg {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* ==========================================================================
+   Left Sidebar Navigation & Classic 2023 Twitter Menu Icons
+   ========================================================================== */
+
+/* Standard 26.25px x 26.25px frame with locked 1:1 aspect ratio */
+header[role="banner"] nav a svg,
+header[role="banner"] nav button svg,
+header[role="banner"] [data-testid="AppTabBar_More_Menu"] svg,
+nav[role="navigation"] a svg {
+  width: 26.25px !important;
+  height: 26.25px !important;
+  min-width: 26.25px !important;
+  min-height: 26.25px !important;
+  max-width: 26.25px !important;
+  max-height: 26.25px !important;
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  transition: color 0.15s ease, fill 0.15s ease !important;
+}
+
+/* Prevent browser :visited purple tint and ensure system color in default state */
+header[role="banner"] nav a,
+header[role="banner"] nav a:visited,
+header[role="banner"] nav a:visited span,
+header[role="banner"] nav a:visited div,
+nav[role="navigation"] a,
+nav[role="navigation"] a:visited,
+nav[role="navigation"] a:visited span,
+nav[role="navigation"] a:visited div {
+  color: inherit !important;
+}
+
+header[role="banner"] nav a:visited svg,
+nav[role="navigation"] a:visited svg,
+header[role="banner"] nav a:visited .real-twitter-custom-nav-icon,
+nav[role="navigation"] a:visited .real-twitter-custom-nav-icon {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+/* Custom 2023 Nav Icon Styling */
+.real-twitter-custom-nav-icon {
+  display: none !important;
+  width: 26.25px !important;
+  height: 26.25px !important;
+  min-width: 26.25px !important;
+  min-height: 26.25px !important;
+  max-width: 26.25px !important;
+  max-height: 26.25px !important;
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0 !important;
+  vertical-align: middle !important;
+  fill: currentColor !important;
+  color: inherit !important;
+  transition: color 0.15s ease, fill 0.15s ease !important;
+}
+
+/* Explicit default state uses native system color */
+header[role="banner"] nav a:not(.real-twitter-active-nav):not([aria-current="page"]):not(:hover) .real-twitter-custom-nav-icon,
+nav[role="navigation"] a:not(.real-twitter-active-nav):not([aria-current="page"]):not(:hover) .real-twitter-custom-nav-icon {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+/* Display custom icons when feature is enabled */
+body.real-twitter-menu-icons-enabled .real-twitter-custom-nav-icon {
+  display: inline-block !important;
+}
+
+/* Hide native SVG ONLY inside links that have a custom 2023 icon active (Home, Chat/Messages, Bookmarks) */
+body.real-twitter-menu-icons-enabled a.real-twitter-has-custom-icon > div > div > div > svg:not(.real-twitter-custom-nav-icon):not([data-testid*="badge"]):not([aria-label*="unread"]),
+body.real-twitter-menu-icons-enabled a.real-twitter-has-custom-icon svg:not(.real-twitter-custom-nav-icon):not([data-testid*="badge"]):not([aria-label*="unread"]),
+body.real-twitter-menu-icons-enabled button.real-twitter-has-custom-icon svg:not(.real-twitter-custom-nav-icon):not([data-testid*="badge"]):not([aria-label*="unread"]),
+body.real-twitter-menu-icons-enabled header[role="banner"] nav a:has(.real-twitter-custom-nav-icon) svg:not(.real-twitter-custom-nav-icon):not([data-testid*="badge"]):not([aria-label*="unread"]),
+body.real-twitter-menu-icons-enabled nav[role="navigation"] a:has(.real-twitter-custom-nav-icon) svg:not(.real-twitter-custom-nav-icon):not([data-testid*="badge"]):not([aria-label*="unread"]) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Active State: Blue for Icon & Text (Persists when cursor moves away)
+   ========================================================================== */
+
+header[role="banner"] nav a.real-twitter-active-nav,
+header[role="banner"] nav a[aria-current="page"] {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+}
+
+header[role="banner"] nav a.real-twitter-active-nav span,
+header[role="banner"] nav a.real-twitter-active-nav div span,
+header[role="banner"] nav a[aria-current="page"] span,
+header[role="banner"] nav a[aria-current="page"] div span {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+  font-weight: 700 !important;
+}
+
+header[role="banner"] nav a.real-twitter-active-nav svg,
+header[role="banner"] nav a.real-twitter-active-nav svg path,
+header[role="banner"] nav a.real-twitter-active-nav svg g,
+header[role="banner"] nav a[aria-current="page"] svg,
+header[role="banner"] nav a[aria-current="page"] svg path,
+header[role="banner"] nav a[aria-current="page"] svg g,
+header[role="banner"] nav a.real-twitter-active-nav .real-twitter-custom-nav-icon,
+header[role="banner"] nav a[aria-current="page"] .real-twitter-custom-nav-icon {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+  fill: var(--real-twitter-blue, #1DA1F2) !important;
+}
+
+/* ==========================================================================
+   Hover State: Blue for Icon, Text & Pill Background
+   ========================================================================== */
+
+header[role="banner"] nav a:hover,
+header[role="banner"] nav button:hover,
+header[role="banner"] [data-testid="AppTabBar_More_Menu"]:hover,
+header[role="banner"] a[data-testid="AppTabBar_Profile_Link"]:hover,
+header[role="banner"] a[data-testid="AppTabBar_Explore_Link"]:hover,
+header[role="banner"] a[data-testid="AppTabBar_Notifications_Link"]:hover,
+header[role="banner"] a[data-testid="AppTabBar_DirectMessage_Link"]:hover,
+header[role="banner"] a[data-testid="AppTabBar_Bookmarks_Link"]:hover,
+header[role="banner"] a[data-testid="AppTabBar_Grok_Link"]:hover {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+}
+
+/* Text turns blue on hover */
+header[role="banner"] nav a:hover span,
+header[role="banner"] nav button:hover span,
+header[role="banner"] [data-testid="AppTabBar_More_Menu"]:hover span,
+header[role="banner"] a[data-testid="AppTabBar_Profile_Link"]:hover span {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+}
+
+/* Icons turn blue on hover (color only - strictly no thickness/stroke changes) */
+header[role="banner"] nav a:hover svg,
+header[role="banner"] nav button:hover svg,
+header[role="banner"] [data-testid="AppTabBar_More_Menu"]:hover svg,
+header[role="banner"] a[data-testid="AppTabBar_Profile_Link"]:hover svg,
+header[role="banner"] nav a:hover .real-twitter-custom-nav-icon,
+header[role="banner"] nav button:hover .real-twitter-custom-nav-icon,
+header[role="banner"] [data-testid="AppTabBar_More_Menu"]:hover .real-twitter-custom-nav-icon {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+  fill: var(--real-twitter-blue, #1DA1F2) !important;
+}
+
+/* Hover pill background */
+header[role="banner"] nav a:hover > div,
+header[role="banner"] nav button:hover > div,
+header[role="banner"] [data-testid="AppTabBar_More_Menu"]:hover > div,
+header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"]:hover > div {
+  background-color: var(--real-twitter-blue-subtle, rgba(29, 161, 242, 0.1)) !important;
+}
+
+/* ==========================================================================
+   Tweet Buttons (Sidebar & In-Feed)
+   ========================================================================== */
+
+/* Left Sidebar Big Tweet Button */
+[data-testid="SideNav_NewTweet_Button"],
+a[data-testid="SideNav_NewTweet_Button"],
+button[data-testid="SideNav_NewTweet_Button"] {
+  background-color: var(--real-twitter-blue, #1DA1F2) !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  font-family: var(--real-twitter-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+[data-testid="SideNav_NewTweet_Button"]:hover,
+a[data-testid="SideNav_NewTweet_Button"]:hover,
+button[data-testid="SideNav_NewTweet_Button"]:hover {
+  background-color: var(--real-twitter-blue-hover, #1A91DA) !important;
+  box-shadow: none !important;
+  transform: translateY(-0.5px) !important;
+}
+
+[data-testid="SideNav_NewTweet_Button"]:active,
+a[data-testid="SideNav_NewTweet_Button"]:active,
+button[data-testid="SideNav_NewTweet_Button"]:active {
+  transform: translateY(0px) scale(0.98) !important;
+  box-shadow: none !important;
+}
+
+/* In-Feed & Inline Tweet Composer Button */
+[data-testid="tweetButtonInline"],
+[data-testid="tweetButton"],
+button[data-testid="tweetButtonInline"],
+button[data-testid="tweetButton"] {
+  background-color: var(--real-twitter-blue, #1DA1F2) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  font-family: var(--real-twitter-font) !important;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease !important;
+}
+
+[data-testid="tweetButtonInline"]:not([disabled]):hover,
+[data-testid="tweetButton"]:not([disabled]):hover {
+  background-color: var(--real-twitter-blue-hover, #1A91DA) !important;
+  transform: translateY(-0.5px) !important;
+}
+
+[data-testid="tweetButtonInline"][disabled],
+[data-testid="tweetButton"][disabled] {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* ==========================================================================
+   Interaction Colors (Retweet, Like, Reply, Bookmark)
+   ========================================================================== */
+
+[data-testid="retweet"]:hover {
+  color: var(--real-twitter-retweet-green, #00BA7C) !important;
+}
+[data-testid="retweet"]:hover div:first-child {
+  background-color: rgba(0, 186, 124, 0.1) !important;
+}
+
+[data-testid="like"]:hover {
+  color: var(--real-twitter-like-pink, #F91880) !important;
+}
+[data-testid="like"]:hover div:first-child {
+  background-color: rgba(249, 24, 128, 0.1) !important;
+}
+
+[data-testid="reply"]:hover {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+}
+[data-testid="reply"]:hover div:first-child {
+  background-color: var(--real-twitter-blue-subtle) !important;
+}
+
+[data-testid="bookmark"]:hover,
+[aria-label="Share post"]:hover,
+[aria-label="Share Tweet"]:hover {
+  color: var(--real-twitter-blue, #1DA1F2) !important;
+}
+
+/* ==========================================================================
+   Loading & Splash Screen
+   ========================================================================== */
+
+.real-twitter-splash-bird {
+  width: 72px;
+  height: 72px;
+  fill: var(--real-twitter-blue, #1DA1F2);
+  animation: twitter-bird-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes twitter-bird-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Optional UI Tidying (Grok, Premium upsells)
+   ========================================================================== */
+
+body.real-twitter-hide-grok a[href="/i/grok"],
+body.real-twitter-hide-grok [data-testid="AppTabBar_Grok_Link"] {
+  display: none !important;
+}
+
+body.real-twitter-hide-premium-upsell [data-testid="sidebarColumn"] [data-testid="superFollowsPromo"],
+body.real-twitter-hide-premium-upsell a[href="/i/verified-orgs-signup"],
+body.real-twitter-hide-premium-upsell a[href="/i/premium_sign_up"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Subtle Smooth Scrolling
+   ========================================================================== */
+html {
+  scrollbar-color: rgba(120, 130, 140, 0.3) transparent;
+}
+
+
