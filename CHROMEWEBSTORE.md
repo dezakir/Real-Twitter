@@ -138,8 +138,8 @@ Jakir Hossen / Real Twitter Community
 **Contact Email** [REQUIRED]
 dezakir.uix@gmail.com
 
-**Support URL / Email** [RECOMMENDED]
-mailto:dezakir.uix@gmail.com?subject=Real%20Twitter%20Feedback%20%2F%20Bug%20Report
+**Support URL** [RECOMMENDED]
+https://github.com/dezakir/Real-Twitter/issues
 
 **Homepage URL** [RECOMMENDED]
 https://x.com/jakir_works

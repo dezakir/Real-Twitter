@@ -60,8 +60,9 @@ Copy and paste the exact values from `CHROMEWEBSTORE.md`:
 - **Marquee Tile** (Optional, 1400×560): Used for featured carousel placement.
 
 #### 4. Additional Information
-- **Support / Contact Email**: `dezakir.uix@gmail.com`
-- **Homepage URL** (Optional): `https://x.com/jakir_works`
+- **Support URL**: `https://github.com/dezakir/Real-Twitter/issues` *(Must be a valid web URL starting with https://, not plain text email)*
+- **Homepage URL** (Optional): `https://x.com/jakir_works` (or `https://github.com/dezakir/Real-Twitter`)
+- **Mature content**: Leave toggled **Off**.
 
 ---
 
